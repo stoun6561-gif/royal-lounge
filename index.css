@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Cairo, Tahoma, sans-serif;
+  background:
+    radial-gradient(900px 420px at 50% -10%, rgba(240, 193, 74, 0.16), transparent 55%),
+    radial-gradient(700px 380px at 100% 0%, rgba(138, 63, 214, 0.28), transparent 45%),
+    radial-gradient(600px 320px at 0% 20%, rgba(88, 28, 135, 0.25), transparent 40%),
+    #100818;
+  color: #f8efe0;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.led {
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  color: #ffe08a;
+  text-shadow: 0 0 8px rgba(255, 196, 60, 0.9), 0 0 18px rgba(255, 140, 0, 0.45);
+}
+
+.cabinet {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 214, 120, 0.14), transparent 42%),
+    linear-gradient(180deg, #3a1764 0%, #1a0b33 55%, #12081f 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(240, 193, 74, 0.75),
+    inset 0 0 40px rgba(120, 40, 200, 0.35),
+    0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.heat-heating {
+  animation: heat-pulse 0.9s ease-in-out infinite;
+}
+
+.heat-critical {
+  animation: critical-shake 0.35s linear infinite;
+}
+
+.coin {
+  position: absolute;
+  top: -10%;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #fff4c2, #e0aa2e 55%, #8a5a10);
+  animation: coin-fall 2.8s linear forwards;
+}
+
+@keyframes heat-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(255, 120, 40, 0.4), 0 0 24px rgba(255, 80, 20, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(255, 60, 20, 0.9), 0 0 36px rgba(255, 40, 0, 0.55);
+  }
+}
+
+@keyframes critical-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes coin-fall {
+  to {
+    transform: translateY(110vh) rotate(240deg);
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heat-heating,
+  .heat-critical,
+  .coin {
+    animation: none;
+  }
+}
